@@ -1,0 +1,2 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+POST,/predict,HTTPError('404 Client Error: Not Found for url: /predict'),7476,2026-12-11T16:18:26Z,2026-12-11T16:19:03Z
