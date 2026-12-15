@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parents[2]  # racine du repo (/app dans l'image)
 sys.path.append(str(ROOT))  # rend « src » importable quel que soit le lanceur
 from src.dataset_config import load_config  # noqa: E402
 
-API_VERSION = "1.0.0"
+API_VERSION = os.getenv("APP_VERSION", "1.0.0")
 MAX_BATCH = int(os.getenv("MAX_BATCH", "1000"))
 MODEL_PATH = Path(os.getenv("MODEL_PATH", ROOT / "packaging" / "model" / "model.onnx"))
 
@@ -112,3 +112,9 @@ def predict(req: PredictRequest):
             Prediction(probability=float(p), prediction=int(p >= THRESHOLD)) for p in proba
         ],
     )
+
+
+@app.get("/version")
+def version():
+    # Lab 5 : quelle version a répondu ? (canary, rollback)
+    return {"version": API_VERSION, "model_version": MODEL_VERSION}
