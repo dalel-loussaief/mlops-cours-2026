@@ -63,3 +63,6 @@ rag/docs/*.pdf
 
 # --- Cours : PDF générés (make pdf) ---
 dist/
+reports/m5/**/*.html
+reports/m5/**/*.html
+reports/m5/*.html
